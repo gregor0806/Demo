@@ -4,32 +4,36 @@ import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const products  = [
+        {id : 1, name : "Matcha", preis : 9, description: "Green", isLegal : true},
+        {id : 2, name : "Maka", preis : 29, description: "lila", isLegal : false},
+        {id : 3, name : "Mariuana", preis : 15, description: "Gr**n", isLegal : false},
+        {id : 1, name : "MDMA", preis : 50, description: "Rainbow", isLegal : false}
+    ];
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+ return (
+        <>
+            <ListItem items={products} showLegal={true}/>
+            <ListItem items={products} showLegal={false}/>
+        </>
+    )
+
 }
 
-export default App
+function ListItem(props) {
+
+    const showLegal = props.showLegal;
+
+    // First Filter
+    const filteredItems = props.items.filter(
+        item => item.isLegal === showLegal);
+
+    // Then show result
+    return filteredItems.length === 0
+        ? <p>No products available</p>
+        : <ul>
+            {filteredItems.map(item =>
+                <li>{item.name} - {item.preis}</li>)}
+        </ul>;
+}
+export default ListItem;
